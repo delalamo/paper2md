@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper2md"
+version = "0.1.0"
+description = "One-shot conversion of scientific papers (DOI, PDF, HTML or any document, with supplements) to structured Markdown"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "paper2md/js/*LICENSE*"]
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+  "pyyaml>=6",
+  "pymupdf>=1.24",
+  "pillow>=10",
+  "mini-racer>=0.12",
+  "playwright>=1.45",
+  "rapidfuzz>=3",
+]
+
+[project.scripts]
+paper2md = "paper2md.cli:main"
+
+[tool.setuptools]
+packages = ["paper2md", "paper2md.routes", "paper2md.workers"]
+
+[tool.setuptools.package-data]
+paper2md = ["js/*"]
